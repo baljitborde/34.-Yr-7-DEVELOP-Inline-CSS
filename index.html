@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Inline CSS – Develop Task</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+label.opt {
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:11px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+label.word-chip {
+  display:inline-block; font-family:'Courier New',Courier,monospace;
+  font-size:13pt; font-weight:700; padding:8px 18px; border:2px solid #d0d0d0;
+  border-radius:6px; background:#ffffff; color:#333333; cursor:pointer;
+  margin:4px 6px 4px 0; line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.word-chip:hover { background:#e3f2fd; border-color:#007BA6; }
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65; padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+.reveal-correct { display:none; }
+
+/* ── Q1 MCQ correct=c ── */
+#q1_a:checked ~ .qbox1 label.opt,#q1_b:checked ~ .qbox1 label.opt,#q1_c:checked ~ .qbox1 label.opt,#q1_d:checked ~ .qbox1 label.opt{pointer-events:none;cursor:default;}
+#q1_c:checked ~ .qbox1 label[for="q1_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q1_c:checked ~ .qbox1 .fb1-ok{display:block;}
+#q1_a:checked ~ .qbox1 label[for="q1_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q1_a:checked ~ .qbox1 label[for="q1_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q1_a:checked ~ .qbox1 .fb1-bad{display:block;}
+#q1_b:checked ~ .qbox1 label[for="q1_b"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q1_b:checked ~ .qbox1 label[for="q1_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q1_b:checked ~ .qbox1 .fb1-bad2{display:block;}
+#q1_d:checked ~ .qbox1 label[for="q1_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q1_d:checked ~ .qbox1 label[for="q1_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q1_d:checked ~ .qbox1 .fb1-bad3{display:block;}
+
+/* ── Q2 FITG correct=b ── */
+#q2_a:checked ~ .qbox2 label.word-chip,#q2_b:checked ~ .qbox2 label.word-chip,#q2_c:checked ~ .qbox2 label.word-chip,#q2_d:checked ~ .qbox2 label.word-chip{pointer-events:none;cursor:default;}
+#q2_b:checked ~ .qbox2 label[for="q2_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q2_b:checked ~ .qbox2 .fb2-ok{display:block;}
+#q2_a:checked ~ .qbox2 label[for="q2_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q2_a:checked ~ .qbox2 label[for="q2_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q2_a:checked ~ .qbox2 .fb2-bad{display:block;}
+#q2_c:checked ~ .qbox2 label[for="q2_c"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q2_c:checked ~ .qbox2 label[for="q2_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q2_c:checked ~ .qbox2 .fb2-bad2{display:block;}
+#q2_d:checked ~ .qbox2 label[for="q2_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q2_d:checked ~ .qbox2 label[for="q2_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q2_d:checked ~ .qbox2 .fb2-bad3{display:block;}
+
+/* ── Q3 MCQ correct=a ── */
+#q3_a:checked ~ .qbox3 label.opt,#q3_b:checked ~ .qbox3 label.opt,#q3_c:checked ~ .qbox3 label.opt,#q3_d:checked ~ .qbox3 label.opt{pointer-events:none;cursor:default;}
+#q3_a:checked ~ .qbox3 label[for="q3_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q3_a:checked ~ .qbox3 .fb3-ok{display:block;}
+#q3_b:checked ~ .qbox3 label[for="q3_b"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q3_b:checked ~ .qbox3 label[for="q3_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q3_b:checked ~ .qbox3 .fb3-bad{display:block;}
+#q3_c:checked ~ .qbox3 label[for="q3_c"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q3_c:checked ~ .qbox3 label[for="q3_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q3_c:checked ~ .qbox3 .fb3-bad2{display:block;}
+#q3_d:checked ~ .qbox3 label[for="q3_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q3_d:checked ~ .qbox3 label[for="q3_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q3_d:checked ~ .qbox3 .fb3-bad3{display:block;}
+
+/* ── Q4 FITG correct=d ── */
+#q4_a:checked ~ .qbox4 label.word-chip,#q4_b:checked ~ .qbox4 label.word-chip,#q4_c:checked ~ .qbox4 label.word-chip,#q4_d:checked ~ .qbox4 label.word-chip{pointer-events:none;cursor:default;}
+#q4_d:checked ~ .qbox4 label[for="q4_d"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q4_d:checked ~ .qbox4 .fb4-ok{display:block;}
+#q4_a:checked ~ .qbox4 label[for="q4_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q4_a:checked ~ .qbox4 label[for="q4_d"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q4_a:checked ~ .qbox4 .fb4-bad{display:block;}
+#q4_b:checked ~ .qbox4 label[for="q4_b"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q4_b:checked ~ .qbox4 label[for="q4_d"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q4_b:checked ~ .qbox4 .fb4-bad2{display:block;}
+#q4_c:checked ~ .qbox4 label[for="q4_c"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q4_c:checked ~ .qbox4 label[for="q4_d"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q4_c:checked ~ .qbox4 .fb4-bad3{display:block;}
+
+/* ── Q5 MCQ correct=b ── */
+#q5_a:checked ~ .qbox5 label.opt,#q5_b:checked ~ .qbox5 label.opt,#q5_c:checked ~ .qbox5 label.opt,#q5_d:checked ~ .qbox5 label.opt{pointer-events:none;cursor:default;}
+#q5_b:checked ~ .qbox5 label[for="q5_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q5_b:checked ~ .qbox5 .fb5-ok{display:block;}
+#q5_a:checked ~ .qbox5 label[for="q5_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q5_a:checked ~ .qbox5 label[for="q5_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q5_a:checked ~ .qbox5 .fb5-bad{display:block;}
+#q5_c:checked ~ .qbox5 label[for="q5_c"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q5_c:checked ~ .qbox5 label[for="q5_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q5_c:checked ~ .qbox5 .fb5-bad2{display:block;}
+#q5_d:checked ~ .qbox5 label[for="q5_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q5_d:checked ~ .qbox5 label[for="q5_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q5_d:checked ~ .qbox5 .fb5-bad3{display:block;}
+
+/* ── Q6 FITG correct=c ── */
+#q6_a:checked ~ .qbox6 label.word-chip,#q6_b:checked ~ .qbox6 label.word-chip,#q6_c:checked ~ .qbox6 label.word-chip,#q6_d:checked ~ .qbox6 label.word-chip{pointer-events:none;cursor:default;}
+#q6_c:checked ~ .qbox6 label[for="q6_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q6_c:checked ~ .qbox6 .fb6-ok{display:block;}
+#q6_a:checked ~ .qbox6 label[for="q6_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q6_a:checked ~ .qbox6 label[for="q6_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q6_a:checked ~ .qbox6 .fb6-bad{display:block;}
+#q6_b:checked ~ .qbox6 label[for="q6_b"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q6_b:checked ~ .qbox6 label[for="q6_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q6_b:checked ~ .qbox6 .fb6-bad2{display:block;}
+#q6_d:checked ~ .qbox6 label[for="q6_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q6_d:checked ~ .qbox6 label[for="q6_c"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q6_d:checked ~ .qbox6 .fb6-bad3{display:block;}
+
+/* ── Q7 MCQ correct=d ── */
+#q7_a:checked ~ .qbox7 label.opt,#q7_b:checked ~ .qbox7 label.opt,#q7_c:checked ~ .qbox7 label.opt,#q7_d:checked ~ .qbox7 label.opt{pointer-events:none;cursor:default;}
+#q7_d:checked ~ .qbox7 label[for="q7_d"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q7_d:checked ~ .qbox7 .fb7-ok{display:block;}
+#q7_a:checked ~ .qbox7 label[for="q7_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q7_a:checked ~ .qbox7 label[for="q7_d"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q7_a:checked ~ .qbox7 .fb7-bad{display:block;}
+#q7_b:checked ~ .qbox7 label[for="q7_b"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q7_b:checked ~ .qbox7 label[for="q7_d"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q7_b:checked ~ .qbox7 .fb7-bad2{display:block;}
+#q7_c:checked ~ .qbox7 label[for="q7_c"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q7_c:checked ~ .qbox7 label[for="q7_d"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q7_c:checked ~ .qbox7 .fb7-bad3{display:block;}
+
+/* ── Q8 FITG correct=a ── */
+#q8_a:checked ~ .qbox8 label.word-chip,#q8_b:checked ~ .qbox8 label.word-chip,#q8_c:checked ~ .qbox8 label.word-chip,#q8_d:checked ~ .qbox8 label.word-chip{pointer-events:none;cursor:default;}
+#q8_a:checked ~ .qbox8 label[for="q8_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q8_a:checked ~ .qbox8 .fb8-ok{display:block;}
+#q8_b:checked ~ .qbox8 label[for="q8_b"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q8_b:checked ~ .qbox8 label[for="q8_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q8_b:checked ~ .qbox8 .fb8-bad{display:block;}
+#q8_c:checked ~ .qbox8 label[for="q8_c"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q8_c:checked ~ .qbox8 label[for="q8_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q8_c:checked ~ .qbox8 .fb8-bad2{display:block;}
+#q8_d:checked ~ .qbox8 label[for="q8_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q8_d:checked ~ .qbox8 label[for="q8_a"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+#q8_d:checked ~ .qbox8 .fb8-bad3{display:block;}
+
+/* ── Q9 MCQ correct=b ── */
+#q9_a:checked ~ .qbox9 label.opt,#q9_b:checked ~ .qbox9 label.opt,#q9_c:checked ~ .qbox9 label.opt,#q9_d:checked ~ .qbox9 label.opt{pointer-events:none;cursor:default;}
+#q9_b:checked ~ .qbox9 label[for="q9_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q9_b:checked ~ .qbox9 .fb9-ok{display:block;}
+#q9_a:checked ~ .qbox9 label[for="q9_a"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q9_a:checked ~ .qbox9 label[for="q9_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q9_a:checked ~ .qbox9 .fb9-bad{display:block;}
+#q9_c:checked ~ .qbox9 label[for="q9_c"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q9_c:checked ~ .qbox9 label[for="q9_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q9_c:checked ~ .qbox9 .fb9-bad2{display:block;}
+#q9_d:checked ~ .qbox9 label[for="q9_d"]{background:#ffebee;border-color:#C62828;color:#7f0000;}
+#q9_d:checked ~ .qbox9 label[for="q9_b"]{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;font-weight:700;}
+#q9_d:checked ~ .qbox9 .fb9-bad3{display:block;}
+
+/* ── DRAG & DROP ── */
+.drag-bank{display:flex;flex-wrap:wrap;gap:8px;padding:14px;background:#f0f8ff;border:2px dashed #b3d4e8;border-radius:6px;min-height:52px;margin-bottom:12px;}
+.drag-chip{font-family:'Courier New',Courier,monospace;font-size:12pt;font-weight:700;padding:7px 16px;border:2px solid #007BA6;border-radius:6px;background:#e3f2fd;color:#007BA6;cursor:grab;white-space:nowrap;user-select:none;-webkit-user-select:none;}
+.drag-chip:active{cursor:grabbing;opacity:0.7;}
+.drop-zone{display:inline-flex;align-items:center;justify-content:center;min-width:110px;padding:4px 8px;border-bottom:3px solid #007BA6;background:#fafafa;font-family:'Courier New',Courier,monospace;font-size:12pt;color:#C62828;font-weight:700;vertical-align:middle;text-align:center;min-height:28px;}
+.drop-zone.drag-over{background:#e3f2fd;border-bottom-color:#C62828;}
+.drop-zone.correct{background:#e8f5e9;border-bottom-color:#388e3c;color:#1b5e20;}
+.drop-zone.wrong{background:#ffebee;border-bottom-color:#C62828;color:#7f0000;}
+.drag-btn{display:inline-block;font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;padding:8px 22px;border:2px solid #007BA6;border-radius:6px;background:#007BA6;color:#fff;cursor:pointer;margin-top:12px;}
+.drag-btn:hover{background:#005f80;}
+.drag-result{display:none;font-family:'Lato',sans-serif;font-size:14pt;line-height:1.65;padding:14px 18px;border-radius:6px;margin-top:12px;}
+
+/* ── MATCH ── */
+.match-row{display:grid;grid-template-columns:260px 1fr;gap:8px;margin-bottom:8px;align-items:center;}
+.match-term{font-family:'Courier New',Courier,monospace;font-size:12pt;font-weight:700;padding:10px 14px;background:#1e1e2e;border-radius:6px;color:#cdd6f4;text-align:center;word-break:break-all;}
+.match-sel{font-family:'Lato',sans-serif;font-size:13pt;padding:9px 12px;border:2px solid #d0d0d0;border-radius:6px;background:#ffffff;color:#333333;width:100%;cursor:pointer;}
+.match-sel:focus{outline:none;border-color:#007BA6;}
+.match-row.ok .match-sel{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;}
+.match-row.bad .match-sel{background:#ffebee;border-color:#C62828;color:#7f0000;}
+.match-btn{display:inline-block;font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;padding:8px 22px;border:2px solid #007BA6;border-radius:6px;background:#007BA6;color:#fff;cursor:pointer;margin-top:12px;}
+.match-btn:hover{background:#005f80;}
+.match-result{display:none;font-family:'Lato',sans-serif;font-size:14pt;line-height:1.65;padding:14px 18px;border-radius:6px;margin-top:12px;}
+
+/* ── TRUE/FALSE ── */
+.tf-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:10px;padding:12px 16px;background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;}
+.tf-stmt{flex:1;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.5;}
+.tf-btns{display:flex;gap:8px;flex-shrink:0;margin-top:2px;}
+.tf-btn{font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;padding:7px 18px;border:2px solid #d0d0d0;border-radius:6px;background:#ffffff;color:#333333;cursor:pointer;}
+.tf-btn:hover{background:#e3f2fd;border-color:#007BA6;}
+.tf-btn.ok{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;pointer-events:none;}
+.tf-btn.bad{background:#ffebee;border-color:#C62828;color:#7f0000;pointer-events:none;}
+.tf-btn.show{background:#e8f5e9;border-color:#388e3c;color:#1b5e20;pointer-events:none;}
+.tf-row.done .tf-btn{pointer-events:none;}
+
+/* ── BUG-FIX REORDER ── */
+.reorder-bank{display:flex;flex-direction:column;gap:8px;padding:14px;background:#f0f8ff;border:2px dashed #b3d4e8;border-radius:6px;min-height:60px;margin-bottom:12px;}
+.reorder-chip{font-family:'Courier New',Courier,monospace;font-size:12pt;font-weight:700;padding:9px 16px;border:2px solid #007BA6;border-radius:6px;background:#e3f2fd;color:#007BA6;cursor:grab;user-select:none;-webkit-user-select:none;display:flex;align-items:center;gap:10px;}
+.reorder-chip:active{cursor:grabbing;opacity:0.7;}
+.reorder-chip .handle{color:#b3d4e8;font-size:14pt;}
+.reorder-zone{display:flex;flex-direction:column;gap:8px;padding:14px;background:#fafafa;border:2px solid #d0d0d0;border-radius:6px;min-height:60px;}
+.reorder-slot{min-height:46px;border:2px dashed #b3d4e8;border-radius:6px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-family:'Lato',sans-serif;font-size:12pt;color:#999;}
+.reorder-slot.drag-over{background:#e3f2fd;border-color:#007BA6;}
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f5f5f5;font-family:'Lato',sans-serif;font-size:14pt;color:#333333;line-height:1.65;">
+<div style="max-width:900px;margin:0 auto;padding:0 0 60px;">
+
+<!-- TITLE BANNER -->
+<div style="background:#007BA6;padding:32px 40px 28px;">
+  <div style="font-family:'Lato',sans-serif;font-size:24pt;font-weight:700;color:#ffffff;margin:0 0 6px;">HTML Inline CSS — Develop Task</div>
+  <div style="font-family:'Lato',sans-serif;font-size:14pt;color:rgba(255,255,255,0.88);">Year 7 Computer Science</div>
+  <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 30 minutes</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 5 sections</span>
+    <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 14 activities</span>
+  </div>
+</div>
+
+<!-- CONTENTS -->
+<div style="background:#ffffff;border-bottom:1px solid #d0d0d0;padding:20px 40px;">
+  <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">Contents</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>Syntax Recall</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>Predict the Output</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>Debug the Code</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>Apply &amp; Extend</div>
+    <div style="display:flex;align-items:center;gap:8px;font-family:'Lato',sans-serif;font-size:12pt;color:#333333;"><div style="min-width:22px;height:22px;border-radius:50%;background:#007BA6;color:#fff;font-size:10pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div>Challenge</div>
+  </div>
+</div>
+
+<div style="padding:40px 40px 0;">
+
+<!-- =====================================================================
+     SECTION 1 — SYNTAX RECALL (~6 min)
+====================================================================== -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Syntax Recall</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~6 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333;line-height:1.65;margin:0;">Before writing code it is important to know the rules. Answer these questions to show you remember the syntax of inline CSS — how it is written, and what each part does.</p>
+  </div>
+
+  <!-- Activity 1: Match the output to the code -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9654; Match the code to its effect</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;">Each code snippet on the left produces one of the effects on the right. Match them using the dropdowns.</div>
+    <div id="match1">
+      <div class="match-row">
+        <div class="match-term">color: red;</div>
+        <select class="match-sel" data-ans="tc">
+          <option value="">— choose effect —</option>
+          <option value="tc">Makes the text colour red</option>
+          <option value="bg">Makes the background red</option>
+          <option value="sz">Sets the text size to red pixels</option>
+          <option value="bld">Makes the text bold and red</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <div class="match-term">background-color: yellow;</div>
+        <select class="match-sel" data-ans="bg">
+          <option value="">— choose effect —</option>
+          <option value="tc">Makes the text colour red</option>
+          <option value="bg">Fills the background with yellow</option>
+          <option value="sz">Sets the border to yellow</option>
+          <option value="bld">Makes the text yellow and bold</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <div class="match-term">font-size: 32px;</div>
+        <select class="match-sel" data-ans="sz">
+          <option value="">— choose effect —</option>
+          <option value="tc">Adds 32 pixels of spacing</option>
+          <option value="bg">Sets the background height to 32px</option>
+          <option value="sz">Makes the text 32 pixels tall</option>
+          <option value="bld">Bolds the text at size 32</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <div class="match-term">font-weight: bold;</div>
+        <select class="match-sel" data-ans="bld">
+          <option value="">— choose effect —</option>
+          <option value="tc">Changes the font family to Bold</option>
+          <option value="bg">Increases the background weight</option>
+          <option value="sz">Sets text size to bold pixels</option>
+          <option value="bld">Makes the text appear in bold</option>
+        </select>
+      </div>
+      <div class="match-row">
+        <div class="match-term">text-align: center;</div>
+        <select class="match-sel" data-ans="ctr">
+          <option value="">— choose effect —</option>
+          <option value="tc">Moves the element to the centre of the page</option>
+          <option value="bg">Centres the background image</option>
+          <option value="sz">Sets alignment to 0px on each side</option>
+          <option value="ctr">Centres the text within the element</option>
+        </select>
+      </div>
+    </div>
+    <button class="match-btn" onclick="checkMatch1()">&#10003; Check my answers</button>
+    <div class="match-result" id="match1-res"></div>
+  </div>
+
+  <!-- Activity 2: MCQ — how many properties? -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Multiple choice</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">How many CSS properties are applied in this inline style?
+      <div style="background:#1e1e2e;border-radius:6px;padding:12px 18px;margin-top:10px;">
+        <code style="font-family:'Courier New',monospace;font-size:13pt;color:#cdd6f4;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"color: white; background-color: navy; font-size: 20px; text-align: center;"</span><span style="color:#89b4fa;">&gt;</span>Hello<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+      </div>
+    </div>
+    <input type="radio" id="q1_a" name="q1"><input type="radio" id="q1_b" name="q1"><input type="radio" id="q1_c" name="q1"><input type="radio" id="q1_d" name="q1">
+    <div class="qbox1">
+      <label for="q1_a" class="opt">2 — <code style="font-family:'Courier New',monospace;">color</code> and <code style="font-family:'Courier New',monospace;">background-color</code></label>
+      <label for="q1_b" class="opt">3 — <code style="font-family:'Courier New',monospace;">color</code>, <code style="font-family:'Courier New',monospace;">background-color</code>, and <code style="font-family:'Courier New',monospace;">font-size</code></label>
+      <label for="q1_c" class="opt">4 — <code style="font-family:'Courier New',monospace;">color</code>, <code style="font-family:'Courier New',monospace;">background-color</code>, <code style="font-family:'Courier New',monospace;">font-size</code>, and <code style="font-family:'Courier New',monospace;">text-align</code></label>
+      <label for="q1_d" class="opt">5 — the four above plus the <code style="font-family:'Courier New',monospace;">style</code> attribute itself</label>
+      <div class="fb fb-ok fb1-ok">&#10003; Correct! There are <strong>4 CSS properties</strong>: <code style="font-family:'Courier New',monospace;">color</code>, <code style="font-family:'Courier New',monospace;">background-color</code>, <code style="font-family:'Courier New',monospace;">font-size</code>, and <code style="font-family:'Courier New',monospace;">text-align</code>. The <code style="font-family:'Courier New',monospace;">style</code> attribute is the HTML container for them — it is not itself a CSS property.</div>
+      <div class="fb fb-bad fb1-bad">&#10007; Count the semicolons! Each one ends a separate CSS rule. There are 4 semicolons here — so 4 properties. You missed <code style="font-family:'Courier New',monospace;">font-size</code> and <code style="font-family:'Courier New',monospace;">text-align</code>.</div>
+      <div class="fb fb-bad fb1-bad2">&#10007; Close — but there is one more. Count every <strong>property: value;</strong> pair. The fourth one is <code style="font-family:'Courier New',monospace;">text-align: center;</code>.</div>
+      <div class="fb fb-bad fb1-bad3">&#10007; <code style="font-family:'Courier New',monospace;">style=""</code> is the HTML <em>attribute</em> that holds the CSS — it is not a CSS property itself. The 4 CSS properties are inside the quotes.</div>
+    </div>
+  </div>
+
+  <!-- Activity 3: FITG — which separator -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:16px;line-height:1.5;">A student is writing multiple CSS properties in one <code style="font-family:'Courier New',monospace;background:#f0f0f0;padding:1px 6px;border-radius:3px;">style=""</code> attribute. What goes between each property-value pair to separate them?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"color: red <span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744;</span> font-size: 24px <span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744;</span> font-weight: bold;"</span><span style="color:#89b4fa;">&gt;</span></code>
+    </div>
+    <input type="radio" id="q2_a" name="q2"><input type="radio" id="q2_b" name="q2"><input type="radio" id="q2_c" name="q2"><input type="radio" id="q2_d" name="q2">
+    <div class="qbox2">
+      <label for="q2_a" class="word-chip">,</label>
+      <label for="q2_b" class="word-chip">;</label>
+      <label for="q2_c" class="word-chip">:</label>
+      <label for="q2_d" class="word-chip">|</label>
+      <div class="fb fb-ok fb2-ok">&#10003; Correct! A <strong>semicolon</strong> <code style="font-family:'Courier New',monospace;">;</code> separates each CSS rule. The full correct code is: <code style="font-family:'Courier New',monospace;">style="color: red; font-size: 24px; font-weight: bold;"</code></div>
+      <div class="fb fb-bad fb2-bad">&#10007; A comma separates items in a list, but not CSS rules. CSS rules end with and are separated by a <strong>semicolon</strong> <code style="font-family:'Courier New',monospace;">;</code>.</div>
+      <div class="fb fb-bad fb2-bad2">&#10007; A colon <code style="font-family:'Courier New',monospace;">:</code> goes between a property and its value (e.g. <code style="font-family:'Courier New',monospace;">color: red</code>). To separate two complete rules from each other, you need a <strong>semicolon</strong> <code style="font-family:'Courier New',monospace;">;</code>.</div>
+      <div class="fb fb-bad fb2-bad3">&#10007; The pipe symbol is not used in CSS. Rules are separated by a <strong>semicolon</strong> <code style="font-family:'Courier New',monospace;">;</code>.</div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     SECTION 2 — PREDICT THE OUTPUT (~6 min)
+====================================================================== -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Predict the Output</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~6 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333;line-height:1.65;margin:0;">A key skill in coding is being able to <strong>read code and predict what it will look like</strong> before running it. Read each snippet carefully and choose what the browser will display.</p>
+  </div>
+
+  <!-- Activity 4: Predict — colour on colour -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#128065; Predict the output</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">What will this code produce?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:14px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;color:#cdd6f4;"><span style="color:#89b4fa;">&lt;h2</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"color: white; background-color: darkgreen; text-align: center;"</span><span style="color:#89b4fa;">&gt;</span>Plants<span style="color:#89b4fa;">&lt;/h2&gt;</span></code>
+    </div>
+    <input type="radio" id="q3_a" name="q3"><input type="radio" id="q3_b" name="q3"><input type="radio" id="q3_c" name="q3"><input type="radio" id="q3_d" name="q3">
+    <div class="qbox3">
+      <label for="q3_a" class="opt"><span style="color:white;background-color:darkgreen;text-align:center;display:block;padding:6px 12px;border-radius:4px;font-size:16pt;font-weight:700;">Plants</span> — white text, dark green background, centred</label>
+      <label for="q3_b" class="opt"><span style="color:darkgreen;background-color:white;display:block;padding:6px 12px;border-radius:4px;font-size:16pt;font-weight:700;border:1px solid #ccc;">Plants</span> — dark green text, white background, left-aligned</label>
+      <label for="q3_c" class="opt"><span style="color:white;background-color:darkgreen;display:block;padding:6px 12px;border-radius:4px;font-size:16pt;font-weight:700;text-align:right;">Plants</span> — white text, dark green background, right-aligned</label>
+      <label for="q3_d" class="opt"><span style="color:darkgreen;background-color:lightgreen;text-align:center;display:block;padding:6px 12px;border-radius:4px;font-size:16pt;font-weight:700;">Plants</span> — dark green text, light green background, centred</label>
+      <div class="fb fb-ok fb3-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">color: white</code> = white text &bull; <code style="font-family:'Courier New',monospace;">background-color: darkgreen</code> = dark green background &bull; <code style="font-family:'Courier New',monospace;">text-align: center</code> = centred. All three combine exactly as written.</div>
+      <div class="fb fb-bad fb3-bad">&#10007; You have the colours swapped. <code style="font-family:'Courier New',monospace;">color</code> is the <em>text</em> colour (white), and <code style="font-family:'Courier New',monospace;">background-color</code> is the <em>background</em> (dark green) — not the other way round. Also, <code style="font-family:'Courier New',monospace;">text-align: center</code> centres the text.</div>
+      <div class="fb fb-bad fb3-bad2">&#10007; The colours are correct but the alignment is wrong. <code style="font-family:'Courier New',monospace;">text-align: center</code> centres the text — not right-aligns it. If you wanted right-aligned you would use <code style="font-family:'Courier New',monospace;">text-align: right</code>.</div>
+      <div class="fb fb-bad fb3-bad3">&#10007; The code says <code style="font-family:'Courier New',monospace;">color: white</code> (white text) and <code style="font-family:'Courier New',monospace;">background-color: darkgreen</code> (dark green background) — not light green. Always read property and value together.</div>
+    </div>
+  </div>
+
+  <!-- Activity 5: FITG — predict which property caused the change -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">Look at the <strong>before</strong> and <strong>after</strong> below. One CSS property was added to produce the change. Which property was it?</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+      <div style="background:#fff;border:2px solid #d0d0d0;border-radius:6px;padding:16px;text-align:center;">
+        <div style="font-family:'Lato',sans-serif;font-size:11pt;color:#007BA6;font-weight:700;margin-bottom:8px;text-transform:uppercase;">Before</div>
+        <p style="font-family:'Lato',sans-serif;font-size:15pt;margin:0;color:#333;">Welcome to my site</p>
+        <div style="font-family:'Courier New',monospace;font-size:11pt;color:#555;margin-top:8px;">style=""</div>
+      </div>
+      <div style="background:#fff;border:2px solid #007BA6;border-radius:6px;padding:16px;text-align:center;">
+        <div style="font-family:'Lato',sans-serif;font-size:11pt;color:#007BA6;font-weight:700;margin-bottom:8px;text-transform:uppercase;">After</div>
+        <p style="font-family:'Lato',sans-serif;font-size:15pt;font-weight:bold;margin:0;color:#333;">Welcome to my site</p>
+        <div style="font-family:'Courier New',monospace;font-size:11pt;color:#555;margin-top:8px;">style="??? : bold;"</div>
+      </div>
+    </div>
+    <input type="radio" id="q4_a" name="q4"><input type="radio" id="q4_b" name="q4"><input type="radio" id="q4_c" name="q4"><input type="radio" id="q4_d" name="q4">
+    <div class="qbox4">
+      <label for="q4_a" class="word-chip">font-size</label>
+      <label for="q4_b" class="word-chip">text-align</label>
+      <label for="q4_c" class="word-chip">color</label>
+      <label for="q4_d" class="word-chip">font-weight</label>
+      <div class="fb fb-ok fb4-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">font-weight: bold;</code> makes text appear bold. The text is the same size and colour — only the weight (thickness) changed.</div>
+      <div class="fb fb-bad fb4-bad">&#10007; <code style="font-family:'Courier New',monospace;">font-size</code> would change how <em>large</em> the text is — the text would get bigger or smaller. The change shown is the text becoming <strong>bolder</strong>, which is <code style="font-family:'Courier New',monospace;">font-weight</code>.</div>
+      <div class="fb fb-bad fb4-bad2">&#10007; <code style="font-family:'Courier New',monospace;">text-align</code> changes how the text is positioned (left, centre, right). The change here is the text becoming <strong>bolder</strong>, which needs <code style="font-family:'Courier New',monospace;">font-weight: bold;</code>.</div>
+      <div class="fb fb-bad fb4-bad3">&#10007; <code style="font-family:'Courier New',monospace;">color</code> changes the text colour, but both before and after show black text. The change is the text becoming <strong>bold</strong> — that is <code style="font-family:'Courier New',monospace;">font-weight: bold;</code>.</div>
+    </div>
+  </div>
+
+  <!-- Activity 6: True/False prediction block -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; True or False?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;">All statements below refer to this code:</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:14px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;color:#cdd6f4;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"font-family: Arial; font-size: 18px; color: navy;"</span><span style="color:#89b4fa;">&gt;</span>CS is great!<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+    </div>
+    <div class="tf-row" id="tf1">
+      <div class="tf-stmt">The text will appear in the Arial font.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="checkTF(1,true,true)">True</button><button class="tf-btn" onclick="checkTF(1,false,true)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf2">
+      <div class="tf-stmt">The text colour will be navy blue.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="checkTF(2,true,true)">True</button><button class="tf-btn" onclick="checkTF(2,false,true)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf3">
+      <div class="tf-stmt">The text will be 18 centimetres tall.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="checkTF(3,true,false)">True</button><button class="tf-btn" onclick="checkTF(3,false,false)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf4">
+      <div class="tf-stmt">The background of the paragraph will be navy blue.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="checkTF(4,true,false)">True</button><button class="tf-btn" onclick="checkTF(4,false,false)">False</button></div>
+    </div>
+    <div class="tf-row" id="tf5">
+      <div class="tf-stmt">There are exactly 3 CSS properties applied to this element.</div>
+      <div class="tf-btns"><button class="tf-btn" onclick="checkTF(5,true,true)">True</button><button class="tf-btn" onclick="checkTF(5,false,true)">False</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     SECTION 3 — DEBUG THE CODE (~6 min)
+====================================================================== -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Debug the Code</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~6 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333;line-height:1.65;margin:0;">Professional developers spend a large amount of their time <strong>finding and fixing bugs</strong> in code. In this section, each code snippet contains a deliberate mistake. Your job is to identify and fix it.</p>
+  </div>
+
+  <!-- Activity 7: Drag to fix — reconstruct correct style attribute -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9707; Drag &amp; Drop — rebuild the broken style</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;line-height:1.5;">The code below has gaps where parts of the inline style have been removed. Drag the correct pieces from the bank to complete it.</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555;margin-bottom:4px;">Goal: make a paragraph with <strong>orange text</strong>, a <strong>black background</strong>, and <strong>centred</strong> alignment.</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:12px 18px;margin-bottom:12px;">
+      <span style="color:orange;background-color:black;padding:4px 10px;border-radius:4px;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;">Target output</span>
+    </div>
+    <div class="drag-bank" id="bank-d1">
+      <div class="drag-chip" draggable="true" id="d1c1">color</div>
+      <div class="drag-chip" draggable="true" id="d1c2">orange</div>
+      <div class="drag-chip" draggable="true" id="d1c3">background-color</div>
+      <div class="drag-chip" draggable="true" id="d1c4">black</div>
+      <div class="drag-chip" draggable="true" id="d1c5">center</div>
+      <div class="drag-chip" draggable="true" id="d1c6">red</div>
+      <div class="drag-chip" draggable="true" id="d1c7">font-size</div>
+    </div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:14px 20px;overflow-x:auto;font-family:'Courier New',Courier,monospace;font-size:12pt;line-height:2.6;color:#cdd6f4;">
+      <span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"</span><span id="d1z1" class="drop-zone" title="text colour property">________</span><span style="color:#f38ba8;">: </span><span id="d1z2" class="drop-zone" title="text colour value">________</span><span style="color:#f38ba8;">; </span><span id="d1z3" class="drop-zone" title="background property">______________</span><span style="color:#f38ba8;">: </span><span id="d1z4" class="drop-zone" title="background value">________</span><span style="color:#f38ba8;">; text-align: </span><span id="d1z5" class="drop-zone" title="alignment value">________</span><span style="color:#f38ba8;">;"</span><span style="color:#89b4fa;">&gt;</span>Hello<span style="color:#89b4fa;">&lt;/p&gt;</span>
+    </div>
+    <button class="drag-btn" onclick="checkDrag1()">&#10003; Check my answer</button>
+    <div class="drag-result" id="drag1-res"></div>
+  </div>
+
+  <!-- Activity 8: MCQ — spot the error -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Spot the error</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">This code is broken. Which option correctly identifies <strong>the error</strong>?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:14px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;color:#cdd6f4;"><span style="color:#89b4fa;">&lt;h1</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"font-size= 36px; color: blue;"</span><span style="color:#89b4fa;">&gt;</span>Title<span style="color:#89b4fa;">&lt;/h1&gt;</span></code>
+    </div>
+    <input type="radio" id="q5_a" name="q5"><input type="radio" id="q5_b" name="q5"><input type="radio" id="q5_c" name="q5"><input type="radio" id="q5_d" name="q5">
+    <div class="qbox5">
+      <label for="q5_a" class="opt"><code style="font-family:'Courier New',monospace;">color</code> is spelt wrong — it should be <code style="font-family:'Courier New',monospace;">colour</code></label>
+      <label for="q5_b" class="opt"><code style="font-family:'Courier New',monospace;">font-size= 36px</code> uses an equals sign instead of a colon — it should be <code style="font-family:'Courier New',monospace;">font-size: 36px</code></label>
+      <label for="q5_c" class="opt">The semicolon after <code style="font-family:'Courier New',monospace;">36px</code> is missing</label>
+      <label for="q5_d" class="opt"><code style="font-family:'Courier New',monospace;">36px</code> should be written as <code style="font-family:'Courier New',monospace;">36 px</code> with a space</label>
+      <div class="fb fb-ok fb5-ok">&#10003; Correct! In CSS, a <strong>colon</strong> separates the property from its value: <code style="font-family:'Courier New',monospace;">font-size: 36px;</code>. An equals sign is used in HTML attributes (like <code style="font-family:'Courier New',monospace;">style="..."</code>), not inside the CSS rules themselves.</div>
+      <div class="fb fb-bad fb5-bad">&#10007; CSS uses the American English spelling <code style="font-family:'Courier New',monospace;">color</code> — this is correct and not the bug. The problem is the equals sign in <code style="font-family:'Courier New',monospace;">font-size= 36px</code> — it should be a colon.</div>
+      <div class="fb fb-bad fb5-bad2">&#10007; There actually is a semicolon after <code style="font-family:'Courier New',monospace;">36px</code> — look again. The bug is earlier: <code style="font-family:'Courier New',monospace;">font-size= 36px</code> uses an equals sign where a colon should be.</div>
+      <div class="fb fb-bad fb5-bad3">&#10007; In CSS, the unit is written directly after the number with no space: <code style="font-family:'Courier New',monospace;">36px</code> is correct. The bug is the <code style="font-family:'Courier New',monospace;">=</code> sign: it should be <code style="font-family:'Courier New',monospace;">font-size: 36px;</code>.</div>
+    </div>
+  </div>
+
+  <!-- Activity 9: FITG — fix the property name -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fix the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:16px;line-height:1.5;">A student wanted to set a <strong>black background</strong> but used the wrong property. Choose the correct property to fix the code.</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;div</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"<span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744;</span>: black; color: white;"</span><span style="color:#89b4fa;">&gt;</span>Night mode<span style="color:#89b4fa;">&lt;/div&gt;</span></code>
+    </div>
+    <input type="radio" id="q6_a" name="q6"><input type="radio" id="q6_b" name="q6"><input type="radio" id="q6_c" name="q6"><input type="radio" id="q6_d" name="q6">
+    <div class="qbox6">
+      <label for="q6_a" class="word-chip">color</label>
+      <label for="q6_b" class="word-chip">bg-color</label>
+      <label for="q6_c" class="word-chip">background-color</label>
+      <label for="q6_d" class="word-chip">back-color</label>
+      <div class="fb fb-ok fb6-ok">&#10003; Correct! <code style="font-family:'Courier New',monospace;">background-color: black;</code> sets the background to black. The full working code is: <code style="font-family:'Courier New',monospace;">style="background-color: black; color: white;"</code> — giving white text on a black background: <span style="background-color:black;color:white;padding:2px 8px;border-radius:4px;">Night mode</span></div>
+      <div class="fb fb-bad fb6-bad">&#10007; <code style="font-family:'Courier New',monospace;">color</code> sets the <em>text</em> colour, not the background. The correct property for background colour is <code style="font-family:'Courier New',monospace;">background-color</code>.</div>
+      <div class="fb fb-bad fb6-bad2">&#10007; <code style="font-family:'Courier New',monospace;">bg-color</code> is not a valid CSS property — it does not exist. The correct full property name is <code style="font-family:'Courier New',monospace;">background-color</code>.</div>
+      <div class="fb fb-bad fb6-bad3">&#10007; <code style="font-family:'Courier New',monospace;">back-color</code> is not a valid CSS property. The correct property is <code style="font-family:'Courier New',monospace;">background-color</code> — no shortcut version exists in standard CSS.</div>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     SECTION 4 — APPLY & EXTEND (~6 min)
+====================================================================== -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">4</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Apply &amp; Extend</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~6 minutes</div>
+  </div>
+
+  <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#333;line-height:1.65;margin:0;">Now apply your knowledge to more complex scenarios. These questions ask you to think about how multiple CSS properties work together, and what happens when you combine them.</p>
+  </div>
+
+  <!-- Activity 10: MCQ — combining properties -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Apply your knowledge</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">A student wants to create a heading that looks exactly like this:</div>
+    <div style="background:#fff;border:2px solid #d0d0d0;border-radius:6px;padding:16px;margin-bottom:16px;">
+      <h2 style="color:white;background-color:#C62828;font-size:28px;text-align:center;font-weight:bold;margin:0;padding:10px 14px;border-radius:4px;font-family:'Lato',sans-serif;">DANGER ZONE</h2>
+    </div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555;margin-bottom:14px;">The heading has: white text &bull; red background &bull; bold &bull; centred &bull; 28px size. Which inline style produces this?</div>
+    <input type="radio" id="q7_a" name="q7"><input type="radio" id="q7_b" name="q7"><input type="radio" id="q7_c" name="q7"><input type="radio" id="q7_d" name="q7">
+    <div class="qbox7">
+      <label for="q7_a" class="opt"><code style="font-family:'Courier New',monospace;">style="color: red; background-color: white; font-size: 28; text-align: center; font-weight: bold;"</code></label>
+      <label for="q7_b" class="opt"><code style="font-family:'Courier New',monospace;">style="color: white, background-color: red, font-size: 28px, text-align: center, font-weight: bold"</code></label>
+      <label for="q7_c" class="opt"><code style="font-family:'Courier New',monospace;">style="color: white; background-color: red; font-size: 28; text-align: center; font-weight: bold;"</code></label>
+      <label for="q7_d" class="opt"><code style="font-family:'Courier New',monospace;">style="color: white; background-color: red; font-size: 28px; text-align: center; font-weight: bold;"</code></label>
+      <div class="fb fb-ok fb7-ok">&#10003; Correct! This is the only option with: <strong>white text</strong> (<code style="font-family:'Courier New',monospace;">color: white</code>), <strong>red background</strong> (<code style="font-family:'Courier New',monospace;">background-color: red</code>), <strong>correct px unit</strong> (<code style="font-family:'Courier New',monospace;">font-size: 28px</code>), <strong>centred</strong>, <strong>bold</strong>, and semicolons separating each rule — not commas.</div>
+      <div class="fb fb-bad fb7-bad">&#10007; The colours are swapped (<code style="font-family:'Courier New',monospace;">color: red</code> means red text, not white) and <code style="font-family:'Courier New',monospace;">font-size: 28</code> is missing the <code style="font-family:'Courier New',monospace;">px</code> unit. Both need fixing.</div>
+      <div class="fb fb-bad fb7-bad2">&#10007; CSS rules must be separated with semicolons <code style="font-family:'Courier New',monospace;">;</code> — not commas. Commas are not valid separators between CSS properties.</div>
+      <div class="fb fb-bad fb7-bad3">&#10007; The colours are correct and so is the rest — but <code style="font-family:'Courier New',monospace;">font-size: 28</code> is missing the <code style="font-family:'Courier New',monospace;">px</code> unit. CSS always needs a unit for sizes: <code style="font-family:'Courier New',monospace;">font-size: 28px;</code>.</div>
+    </div>
+  </div>
+
+  <!-- Activity 11: FITG — font-family value -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9998; Fill in the gap</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:16px;line-height:1.5;">A student wants to give their paragraph the <strong>Courier New</strong> font. Which value should go in the blank?</div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;margin-bottom:16px;overflow-x:auto;">
+      <code style="font-family:'Courier New',Courier,monospace;font-size:13pt;line-height:1.8;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"font-family: <span style="background:#3d3d5c;padding:2px 8px;border-radius:4px;color:#fab387;font-weight:700;">&#9744;</span>;"</span><span style="color:#89b4fa;">&gt;</span>My code<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+    </div>
+    <input type="radio" id="q8_a" name="q8"><input type="radio" id="q8_b" name="q8"><input type="radio" id="q8_c" name="q8"><input type="radio" id="q8_d" name="q8">
+    <div class="qbox8">
+      <label for="q8_a" class="word-chip">Courier New</label>
+      <label for="q8_b" class="word-chip">courier-new</label>
+      <label for="q8_c" class="word-chip">font-courier</label>
+      <label for="q8_d" class="word-chip">monospace</label>
+      <div class="fb fb-ok fb8-ok">&#10003; Correct! Font names with spaces are written as-is: <code style="font-family:'Courier New',monospace;">font-family: Courier New;</code>. In professional CSS you would often add a fallback: <code style="font-family:'Courier New',monospace;">font-family: "Courier New", monospace;</code> but for Year 7, <code style="font-family:'Courier New',monospace;">Courier New</code> is correct.</div>
+      <div class="fb fb-bad fb8-bad">&#10007; CSS font names use their real name, not a hyphenated version. The correct value is <code style="font-family:'Courier New',monospace;">Courier New</code> (with a space).</div>
+      <div class="fb fb-bad fb8-bad2">&#10007; <code style="font-family:'Courier New',monospace;">font-courier</code> is not a valid CSS value. To set the font, use <code style="font-family:'Courier New',monospace;">font-family: Courier New;</code> — the actual name of the typeface.</div>
+      <div class="fb fb-bad fb8-bad3">&#10007; <code style="font-family:'Courier New',monospace;">monospace</code> is a generic font <em>category</em> that would give a monospace font, but it won't specifically give you Courier New. The correct value is <code style="font-family:'Courier New',monospace;">Courier New</code>.</div>
+    </div>
+  </div>
+
+  <!-- Activity 12: Sort — valid vs invalid CSS -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#8644; Sort — valid or invalid CSS?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;line-height:1.5;">Drag each rule into the correct column. Is it <strong>valid</strong> CSS syntax, or <strong>invalid</strong>?</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555;margin-bottom:12px;">Drag all 6 chips, then click Check.</div>
+    <div class="drag-bank" id="sort2-bank">
+      <div class="drag-chip" draggable="true">color: blue;</div>
+      <div class="drag-chip" draggable="true">colour= red;</div>
+      <div class="drag-chip" draggable="true">font-size: 20px;</div>
+      <div class="drag-chip" draggable="true">text-align, center;</div>
+      <div class="drag-chip" draggable="true">background-color: yellow;</div>
+      <div class="drag-chip" draggable="true">font-weight= bold</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px;">
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#388e3c;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">&#10003; Valid CSS</div>
+        <div id="sort2-valid" class="drag-bank" style="min-height:80px;border-color:#388e3c;background:#f1f8e9;flex-direction:column;gap:6px;"></div>
+      </div>
+      <div>
+        <div style="font-family:'Lato',sans-serif;font-size:12pt;font-weight:700;color:#C62828;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">&#10007; Invalid CSS</div>
+        <div id="sort2-invalid" class="drag-bank" style="min-height:80px;border-color:#C62828;background:#fff8f8;flex-direction:column;gap:6px;"></div>
+      </div>
+    </div>
+    <button class="drag-btn" onclick="checkSort2()">&#10003; Check my sort</button>
+    <div class="drag-result" id="sort2-res"></div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     SECTION 5 — CHALLENGE (~6 min)
+====================================================================== -->
+<div style="margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid #d0d0d0;">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #007BA6;">
+    <div style="min-width:36px;height:36px;border-radius:50%;background:#007BA6;color:#fff;font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;">5</div>
+    <div style="font-family:'Lato',sans-serif;font-size:18pt;font-weight:700;color:#007BA6;">Challenge</div>
+    <div style="margin-left:auto;font-family:'Lato',sans-serif;font-size:10pt;font-weight:700;color:#007BA6;background:#e3f2fd;padding:4px 12px;border-radius:20px;white-space:nowrap;border:1px solid #b3d4e8;flex-shrink:0;">&#9679; ~6 minutes</div>
+  </div>
+
+  <div style="border-left:4px solid #C62828;background:#fff8f8;padding:14px 18px;border-radius:0 6px 6px 0;margin-bottom:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#C62828;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">&#128293; Challenge questions</div>
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#7f0000;line-height:1.6;margin:0;">These questions push your understanding further. You will need to combine everything you have learned — and think carefully before you answer.</p>
+  </div>
+
+  <!-- Activity 13: MCQ — order of properties -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:20px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#10003; Challenge — think carefully</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:14px;line-height:1.5;">Two students write CSS for the same paragraph. Student A writes the properties in a different order to Student B. Will the results look identical?</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;">
+        <div style="font-family:'Lato',sans-serif;font-size:11pt;color:#6c7086;margin-bottom:6px;">Student A:</div>
+        <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;color:#cdd6f4;"><span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"color: red; font-size: 20px; font-weight: bold;"</span></code>
+      </div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:14px 18px;">
+        <div style="font-family:'Lato',sans-serif;font-size:11pt;color:#6c7086;margin-bottom:6px;">Student B:</div>
+        <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;color:#cdd6f4;"><span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"font-weight: bold; color: red; font-size: 20px;"</span></code>
+      </div>
+    </div>
+    <input type="radio" id="q9_a" name="q9"><input type="radio" id="q9_b" name="q9"><input type="radio" id="q9_c" name="q9"><input type="radio" id="q9_d" name="q9">
+    <div class="qbox9">
+      <label for="q9_a" class="opt">No — CSS always applies the last property listed, so Student B's order means <code style="font-family:'Courier New',monospace;">color</code> and <code style="font-family:'Courier New',monospace;">font-size</code> will be ignored</label>
+      <label for="q9_b" class="opt">Yes — the order of unrelated CSS properties does not matter. Both will produce identical red, 20px, bold text</label>
+      <label for="q9_c" class="opt">No — <code style="font-family:'Courier New',monospace;">font-weight</code> must always come before <code style="font-family:'Courier New',monospace;">color</code>, otherwise the browser ignores it</label>
+      <label for="q9_d" class="opt">Yes — but only because all three properties are listed. If one was missing the order would matter</label>
+      <div class="fb fb-ok fb9-ok">&#10003; Correct! CSS properties are <strong>independent of each other</strong> — when they don't conflict, the order does not matter. Both students will get exactly the same result: red, 20px, bold text. Order only matters when the <em>same</em> property appears twice (the last one wins).</div>
+      <div class="fb fb-bad fb9-bad">&#10007; CSS does not work on a "last property wins" rule when the properties are <em>different</em>. Each property is applied independently. Both students get the same output: red, 20px, bold text.</div>
+      <div class="fb fb-bad fb9-bad2">&#10007; There is no rule in CSS that says properties must go in a particular order. Each property is applied independently. Both students will get identical output.</div>
+      <div class="fb fb-bad fb9-bad3">&#10007; The order of <em>different</em> properties never matters — not just when all are listed. Each property is independent. Both students produce identical output.</div>
+    </div>
+  </div>
+
+  <!-- Activity 14: Drag to reorder — put scrambled declarations in correct syntax order -->
+  <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;">
+    <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#00796B;margin-bottom:10px;">&#9707; Challenge drag &amp; drop — build the full tag</div>
+    <div style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;color:#333;margin-bottom:6px;line-height:1.5;">The pieces of a complete HTML tag with inline CSS are all here — but scrambled. Drag them into the correct gaps to build the full tag.</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:#555;margin-bottom:4px;">Goal: a <code style="font-family:'Courier New',monospace;">&lt;p&gt;</code> tag with <strong>green text</strong>, a <strong>white background</strong>, and <strong>24px</strong> font size, containing the text <strong>Go!</strong></div>
+    <div class="drag-bank" id="bank-d2">
+      <div class="drag-chip" draggable="true" id="d2c1">&lt;p</div>
+      <div class="drag-chip" draggable="true" id="d2c2">style=</div>
+      <div class="drag-chip" draggable="true" id="d2c3">"color: green;</div>
+      <div class="drag-chip" draggable="true" id="d2c4">background-color: white;</div>
+      <div class="drag-chip" draggable="true" id="d2c5">font-size: 24px;"</div>
+      <div class="drag-chip" draggable="true" id="d2c6">&gt;Go!&lt;/p&gt;</div>
+      <div class="drag-chip" draggable="true" id="d2c7">class=</div>
+    </div>
+    <div style="background:#1e1e2e;border-radius:6px;padding:16px 20px;overflow-x:auto;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:'Courier New',Courier,monospace;font-size:12pt;color:#cdd6f4;line-height:2.4;">
+      <span id="d2z1" class="drop-zone" title="opening tag">______</span>
+      <span id="d2z2" class="drop-zone" title="attribute name">________</span>
+      <span id="d2z3" class="drop-zone" title="opening quote + first property">"color: green;</span>
+      <span id="d2z4" class="drop-zone" title="second property">___________________</span>
+      <span id="d2z5" class="drop-zone" title="third property + closing quote">__________________</span>
+      <span id="d2z6" class="drop-zone" title="close tag + content">&gt;Go!&lt;/p&gt;</span>
+    </div>
+    <button class="drag-btn" onclick="checkDrag2()">&#10003; Check my answer</button>
+    <div class="drag-result" id="drag2-res"></div>
+  </div>
+</div>
+
+<!-- WELL DONE -->
+<div style="background:#007BA6;border-radius:8px;padding:28px 32px;margin-bottom:48px;">
+  <div style="font-family:'Lato',sans-serif;font-size:16pt;font-weight:700;color:#ffffff;margin-bottom:14px;">&#10003; Well done — develop task complete!</div>
+  <p style="font-family:'Lato',sans-serif;font-size:14pt;color:rgba(255,255,255,0.92);line-height:1.65;margin:0 0 14px;">You have practised recalling CSS syntax, predicting output, debugging broken code, applying properties correctly, and tackling challenge-level questions. You are ready to write inline CSS confidently in your lesson.</p>
+  <div style="border-left:3px solid rgba(255,255,255,0.4);padding:10px 16px;">
+    <p style="font-family:'Lato',sans-serif;font-size:14pt;font-weight:700;font-style:italic;color:#ffffff;margin:0;">Remember: <code style="font-family:'Courier New',monospace;background:rgba(255,255,255,0.15);padding:1px 6px;border-radius:3px;">style="property: value; property: value;"</code> — colon between property and value, semicolon between rules.</p>
+  </div>
+</div>
+
+</div><!-- /padding -->
+</div><!-- /max-width -->
+
+<script>
+// ── Generic drag engine ──────────────────────────────────────────────────────
+var _drag = null;
+document.addEventListener('dragstart', function(e) {
+  if (e.target.classList.contains('drag-chip')) { _drag = e.target; e.dataTransfer.setData('text/plain', e.target.id || ''); }
+});
+document.addEventListener('dragover', function(e) {
+  if (e.target.classList.contains('drop-zone') || e.target.classList.contains('drag-bank')) {
+    e.preventDefault();
+    if (e.target.classList.contains('drop-zone')) e.target.classList.add('drag-over');
+  }
+});
+document.addEventListener('dragleave', function(e) {
+  if (e.target.classList.contains('drop-zone')) e.target.classList.remove('drag-over');
+});
+document.addEventListener('drop', function(e) {
+  e.preventDefault();
+  if (!_drag) return;
+  var tgt = e.target;
+  if (tgt.classList.contains('drop-zone')) {
+    tgt.classList.remove('drag-over','correct','wrong');
+    var existing = tgt.querySelector('.drag-chip');
+    if (existing) { var ob = document.getElementById(existing.getAttribute('data-origin')); if (ob) ob.appendChild(existing); }
+    _drag.setAttribute('data-origin', _drag.parentNode.id || '');
+    _drag.parentNode.removeChild(_drag);
+    tgt.innerHTML = ''; tgt.appendChild(_drag); _drag = null;
+  } else if (tgt.classList.contains('drag-bank') || tgt.classList.contains('drag-chip')) {
+    var bank = tgt.classList.contains('drag-bank') ? tgt : tgt.parentNode;
+    _drag.parentNode.removeChild(_drag); bank.appendChild(_drag); _drag = null;
+  }
+});
+
+// ── Drag 1 check ────────────────────────────────────────────────────────────
+function getDZText(id) { var z=document.getElementById(id); var c=z.querySelector('.drag-chip'); return c?c.textContent.trim():''; }
+function checkDrag1() {
+  var v=[getDZText('d1z1'),getDZText('d1z2'),getDZText('d1z3'),getDZText('d1z4'),getDZText('d1z5')];
+  var r=document.getElementById('drag1-res'); r.style.display='block';
+  if(v[0]==='color'&&v[1]==='orange'&&v[2]==='background-color'&&v[3]==='black'&&v[4]==='center'){
+    r.className='drag-result fb fb-ok';
+    r.innerHTML='&#10003; <strong>Correct!</strong> The full working code is: <code style="font-family:Courier New,monospace;">style="color: orange; background-color: black; text-align: center;"</code> — giving <span style="color:orange;background:black;padding:2px 8px;border-radius:4px;">Hello</span>';
+  } else {
+    var hints=[];
+    if(v[0]!=='color') hints.push('Gap 1 should be <code>color</code>');
+    if(v[1]!=='orange') hints.push('Gap 2 should be <code>orange</code>');
+    if(v[2]!=='background-color') hints.push('Gap 3 should be <code>background-color</code>');
+    if(v[3]!=='black') hints.push('Gap 4 should be <code>black</code>');
+    if(v[4]!=='center') hints.push('Gap 5 should be <code>center</code>');
+    r.className='drag-result fb fb-bad';
+    r.innerHTML='&#10007; Not quite. '+hints.slice(0,3).join('; ')+'.';
+  }
+}
+
+// ── Drag 2 check ────────────────────────────────────────────────────────────
+function checkDrag2() {
+  var v=[getDZText('d2z1'),getDZText('d2z2'),getDZText('d2z3'),getDZText('d2z4'),getDZText('d2z5'),getDZText('d2z6')];
+  var r=document.getElementById('drag2-res'); r.style.display='block';
+  var ok=v[0]==='<p'&&v[1]==='style='&&v[3]==='background-color: white;'&&v[4]==='font-size: 24px;"'&&v[5]==='>Go!</p>';
+  if(ok){
+    r.className='drag-result fb fb-ok';
+    r.innerHTML='&#10003; <strong>Correct!</strong> The complete tag is: <code style="font-family:Courier New,monospace;">&lt;p style="color: green; background-color: white; font-size: 24px;"&gt;Go!&lt;/p&gt;</code> — producing: <span style="color:green;background:white;font-size:24px;border:1px solid #ccc;padding:2px 8px;border-radius:4px;">Go!</span>';
+  } else {
+    var hints=[];
+    if(v[0]!=='<p') hints.push('Gap 1: start with <code>&lt;p</code>');
+    if(v[1]!=='style=') hints.push('Gap 2: the attribute name is <code>style=</code>');
+    if(v[3]!=='background-color: white;') hints.push('Gap 4: <code>background-color: white;</code>');
+    if(v[4]!=='font-size: 24px;"') hints.push('Gap 5: <code>font-size: 24px;"</code>');
+    if(v[5]!=='>Go!</p>') hints.push('Gap 6: close with <code>&gt;Go!&lt;/p&gt;</code>');
+    r.className='drag-result fb fb-bad';
+    r.innerHTML='&#10007; Not quite. '+hints.slice(0,3).join('; ')+'.';
+  }
+}
+
+// ── Sort 2 (valid/invalid) ───────────────────────────────────────────────────
+var VALID_CSS   = ['color: blue;','font-size: 20px;','background-color: yellow;'];
+var INVALID_CSS = ['colour= red;','text-align, center;','font-weight= bold'];
+function getSortItems2(id){ return Array.from(document.getElementById(id).querySelectorAll('.drag-chip')).map(function(c){return c.textContent.trim();}); }
+function checkSort2(){
+  var val=getSortItems2('sort2-valid'), inv=getSortItems2('sort2-invalid');
+  var r=document.getElementById('sort2-res'); r.style.display='block';
+  if(val.length+inv.length<6){ r.className='drag-result fb fb-bad'; r.innerHTML='&#10007; Not all chips sorted yet — drag all 6 into a column.'; return; }
+  var vOk=VALID_CSS.every(function(v){return val.indexOf(v)!==-1;})&&val.length===3;
+  var iOk=INVALID_CSS.every(function(v){return inv.indexOf(v)!==-1;})&&inv.length===3;
+  if(vOk&&iOk){
+    r.className='drag-result fb fb-ok';
+    r.innerHTML='&#10003; <strong>Perfect!</strong> Valid: <code>color: blue;</code> &bull; <code>font-size: 20px;</code> &bull; <code>background-color: yellow;</code> — all use a colon and end with a semicolon. Invalid: <code>colour= red;</code> (wrong spelling + uses = not :) &bull; <code>text-align, center;</code> (comma instead of colon) &bull; <code>font-weight= bold</code> (= not :, and missing semicolon).';
+  } else {
+    var wrong=[];
+    val.forEach(function(v){if(INVALID_CSS.indexOf(v)!==-1) wrong.push('<code>'+v+'</code> is invalid CSS');});
+    inv.forEach(function(v){if(VALID_CSS.indexOf(v)!==-1) wrong.push('<code>'+v+'</code> is valid CSS');});
+    r.className='drag-result fb fb-bad';
+    r.innerHTML='&#10007; Not quite. '+wrong.join('; ')+'. Remember: valid CSS uses a colon between property and value, and ends with a semicolon.';
+  }
+}
+
+// ── Match 1 ─────────────────────────────────────────────────────────────────
+function checkMatch1(){
+  var rows=document.querySelectorAll('#match1 .match-row'), allOk=true;
+  rows.forEach(function(row){
+    var sel=row.querySelector('.match-sel'), ans=sel.getAttribute('data-ans');
+    if(sel.value===ans){row.classList.remove('bad');row.classList.add('ok');}
+    else{row.classList.remove('ok');row.classList.add('bad');allOk=false;}
+  });
+  var res=document.getElementById('match1-res'); res.style.display='block';
+  if(allOk){ res.className='match-result fb fb-ok'; res.innerHTML='&#10003; <strong>All five correct!</strong> <code>color: red</code> = red text &bull; <code>background-color: yellow</code> = yellow background &bull; <code>font-size: 32px</code> = 32px text &bull; <code>font-weight: bold</code> = bold text &bull; <code>text-align: center</code> = centred text.';}
+  else{ res.className='match-result fb fb-bad'; res.innerHTML='&#10007; One or more are wrong — check the ones highlighted red. Remember: <code>color</code> = text colour, <code>background-color</code> = background, <code>font-size</code> = size, <code>font-weight</code> = bold/normal, <code>text-align</code> = alignment.';}
+}
+
+// ── True / False ─────────────────────────────────────────────────────────────
+var TF={
+  1:{ok:'&#10003; True! <code>font-family: Arial;</code> tells the browser to render the text in the Arial typeface.',bad:'&#10007; This is True. <code>font-family: Arial;</code> sets the font to Arial.'},
+  2:{ok:'&#10003; True! <code>color: navy;</code> sets the text colour to navy blue.',bad:'&#10007; This is True. <code>color: navy;</code> makes the text navy blue.'},
+  3:{ok:'&#10007; This is False. <code>font-size: 18px</code> means 18 <strong>pixels</strong>, not centimetres. Pixels (px) are the standard unit for screen sizes.',bad:'&#10003; Correct — False! <code>font-size: 18px</code> means 18 <strong>pixels</strong>, not centimetres. The unit <code>px</code> stands for pixels.'},
+  4:{ok:'&#10007; This is False. <code>color: navy</code> sets the <em>text</em> colour, not the background. To set the background you would need <code>background-color: navy;</code>.',bad:'&#10003; Correct — False! <code>color: navy</code> colours the <em>text</em>. To change the background, you need <code>background-color</code>.'},
+  5:{ok:'&#10003; True! There are exactly 3 CSS properties: <code>font-family</code>, <code>font-size</code>, and <code>color</code>. Count the semicolons to check!',bad:'&#10007; This is True. Count the semicolons: <code>font-family: Arial;</code> — <code>font-size: 18px;</code> — <code>color: navy;</code> — that is 3 properties.'}
+};
+function checkTF(n,userAns,correctAns){
+  var row=document.getElementById('tf'+n);
+  if(row.classList.contains('done')) return;
+  row.classList.add('done');
+  var btns=row.querySelectorAll('.tf-btn'), isOk=(userAns===correctAns);
+  btns.forEach(function(b){
+    var bAns=b.textContent.trim()==='True';
+    if(bAns===userAns) b.className=isOk?'tf-btn ok':'tf-btn bad';
+    if(!isOk&&bAns===correctAns) b.className='tf-btn show';
+  });
+  var fb=document.createElement('div');
+  fb.style.cssText='margin-top:8px;padding:10px 14px;border-radius:6px;font-family:Lato,sans-serif;font-size:13pt;line-height:1.6;';
+  fb.style.background=isOk?'#e8f5e9':'#ffebee';
+  fb.style.color=isOk?'#1b5e20':'#7f0000';
+  fb.style.border=isOk?'1px solid #81c784':'1px solid #ef9a9a';
+  fb.innerHTML=isOk?TF[n].ok:TF[n].bad;
+  row.appendChild(fb);
+}
+
+// ── Sort zone drag setup for sort2 ──────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',function(){
+  var chips=document.querySelectorAll('#sort2-bank .drag-chip');
+  chips.forEach(function(c,i){c.id='s2c'+i;});
+});
+</script>
+</body>
+</html>
